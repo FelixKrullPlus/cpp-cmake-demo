@@ -18,5 +18,10 @@ int main(int argc, char *argv[]) {
         return 1;
     }
     printf("宽 %d，高 %d，通道 %d\n", img.cols, img.rows, img.channels());
+
+    // TODO 3：用 cv::resize 把 img 缩放成宽 320、高 240，结果放进 small
+    cv::Mat small;
+
+    printf("缩放后：宽 %d，高 %d\n", small.cols, small.rows);
     return 0;
 }
