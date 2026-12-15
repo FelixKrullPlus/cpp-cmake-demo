@@ -1,0 +1,5 @@
+build/
+.cache/
+# 图片不进仓库（版权不明，体积也大），自己放
+images/
+out*.jpg
