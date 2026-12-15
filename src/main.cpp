@@ -10,9 +10,13 @@ int main(int argc, char *argv[]) {
     }
 
     // TODO 1：用 cv::imread 读入 argv[1] 这张图，存进 img
-    cv::Mat img;
-    img = cv::imread(argv[1]);
+    cv::Mat img = cv::imread(argv[1]);
 
+    // TODO 2：如果 img 是空的，用 fprintf 往 stderr 打印“读不到图片：路径”，然后 return 1
+    if (img.empty()){
+        fprintf(stderr, "读不到图片： %s\n",argv[1]);
+        return 1;
+    }
     printf("宽 %d，高 %d，通道 %d\n", img.cols, img.rows, img.channels());
     return 0;
 }
