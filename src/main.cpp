@@ -11,6 +11,7 @@ int main(int argc, char *argv[]) {
 
     // TODO 1：用 cv::imread 读入 argv[1] 这张图，存进 img
     cv::Mat img;
+    img = cv::imread(argv[1]);
 
     printf("宽 %d，高 %d，通道 %d\n", img.cols, img.rows, img.channels());
     return 0;
