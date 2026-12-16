@@ -21,7 +21,7 @@ int main(int argc, char *argv[]) {
 
     // TODO 3：用 cv::resize 把 img 缩放成宽 320、高 240，结果放进 small
     cv::Mat small;
-
+    cv::resize(img, small, cv::Size(320,240));
     printf("缩放后：宽 %d，高 %d\n", small.cols, small.rows);
     return 0;
 }
