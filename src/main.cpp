@@ -4,34 +4,32 @@
 #include <opencv2/opencv.hpp>
 #include "draw.h"
 
-
-
 int main(int argc, char *argv[]) {
     if (argc != 2) {
         fprintf(stderr, "用法：%s 图片路径\n", argv[0]);
         return 1;
     }
 
-    // TODO 1：用 cv::imread 读入 argv[1] 这张图，存进 img
+    // 读图
     cv::Mat img = cv::imread(argv[1]);
 
-    // TODO 2：如果 img 是空的，用 fprintf 往 stderr 打印“读不到图片：路径”，然后 return 1
+    // 路径写错时 imread 不报错，只返回空图，所以要自己检查
     if (img.empty()){
         fprintf(stderr, "读不到图片： %s\n",argv[1]);
         return 1;
     }
     printf("宽 %d，高 %d，通道 %d\n", img.cols, img.rows, img.channels());
 
-    // TODO 3：用 cv::resize 把 img 缩放成宽 320、高 240，结果放进 small
+    // 缩放（不保持宽高比，图会变形）
     cv::Mat small;
     cv::resize(img, small, cv::Size(320,240));
     printf("缩放后：宽 %d，高 %d\n", small.cols, small.rows);
 
-    // TODO 5：在 small 上框住猫的眼睛：中心 (150, 87)，宽 40，高 30，(BGR)绿色，线宽 2
-    draw_box(small, 150, 87, 40, 30);
+    // 画框：中心点 x, y，宽，高
+    draw_box(small, 150, 87, 40, 30);  // 眼睛
     draw_box(small, 64, 85, 30, 24);  // 鼻子
 
-    // TODO 4：用 cv::imwrite 把 small 存成 out.jpg
+    // 存图
     cv::imwrite("out.jpg",small);
 
     return 0;

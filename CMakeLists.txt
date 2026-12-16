@@ -11,10 +11,10 @@ find_package(OpenCV REQUIRED)
 add_library(draw_lib src/draw.cpp)
 target_include_directories(draw_lib PUBLIC include)
 target_compile_options(draw_lib PRIVATE -Wall)
-# TODO 8：让 draw_lib 使用 ${OpenCV_LIBS}，PUBLIC 还是 PRIVATE？
+# PUBLIC：draw.h 里用到 cv::Mat，用 draw_lib 的程序也需要 OpenCV 的头文件
 target_link_libraries(draw_lib PUBLIC ${OpenCV_LIBS})
 
-# 主程序：只写 draw_lib，没有写 OpenCV
+# 主程序：OpenCV 由 draw_lib 带过来
 add_executable(demo src/main.cpp)
 target_compile_options(demo PRIVATE -Wall)
 target_link_libraries(demo PRIVATE draw_lib)
