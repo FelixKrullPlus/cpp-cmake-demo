@@ -3,6 +3,12 @@
 #include <cstdio>
 #include <opencv2/opencv.hpp>
 
+// 在 img 上画框。cx、cy 是中心点，w、h 是宽和高
+void draw_box(cv::Mat &img, int cx, int cy, int w, int h) {
+    // TODO 6：根据中心点和宽高，在 img 上画一个绿色、线宽 2 的框
+    cv::rectangle(img, cv::Rect(cx-w/2, cy-h/2, w, h), cv::Scalar(0, 255, 0),2);
+}
+
 int main(int argc, char *argv[]) {
     if (argc != 2) {
         fprintf(stderr, "用法：%s 图片路径\n", argv[0]);
@@ -25,7 +31,9 @@ int main(int argc, char *argv[]) {
     printf("缩放后：宽 %d，高 %d\n", small.cols, small.rows);
 
     // TODO 5：在 small 上框住猫的眼睛：中心 (150, 87)，宽 40，高 30，(BGR)绿色，线宽 2
-    cv::rectangle(small, cv::Rect(130, 72, 40, 30), cv::Scalar(0,255,0),2);
+    draw_box(small, 150, 87, 40, 30);
+    draw_box(small, 64, 85, 30, 24);  // 鼻子
+
     // TODO 4：用 cv::imwrite 把 small 存成 out.jpg
     cv::imwrite("out.jpg",small);
 
