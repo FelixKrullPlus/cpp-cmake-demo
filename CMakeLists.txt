@@ -7,6 +7,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)  # 给编辑器里的 clangd 读
 
 find_package(OpenCV REQUIRED)
 
-add_executable(demo src/main.cpp)
+add_executable(demo src/main.cpp src/draw.cpp)
+target_include_directories(demo PRIVATE include)
 target_compile_options(demo PRIVATE -Wall)
 target_link_libraries(demo PRIVATE ${OpenCV_LIBS})

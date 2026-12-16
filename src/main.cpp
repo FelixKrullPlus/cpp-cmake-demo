@@ -2,12 +2,9 @@
 // 用法：./build/demo 图片路径
 #include <cstdio>
 #include <opencv2/opencv.hpp>
+#include "draw.h"
 
-// 在 img 上画框。cx、cy 是中心点，w、h 是宽和高
-void draw_box(cv::Mat &img, int cx, int cy, int w, int h) {
-    // TODO 6：根据中心点和宽高，在 img 上画一个绿色、线宽 2 的框
-    cv::rectangle(img, cv::Rect(cx-w/2, cy-h/2, w, h), cv::Scalar(0, 255, 0),2);
-}
+
 
 int main(int argc, char *argv[]) {
     if (argc != 2) {
