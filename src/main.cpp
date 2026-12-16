@@ -23,5 +23,10 @@ int main(int argc, char *argv[]) {
     cv::Mat small;
     cv::resize(img, small, cv::Size(320,240));
     printf("缩放后：宽 %d，高 %d\n", small.cols, small.rows);
+
+    // TODO 4：用 cv::imwrite 把 small 存成 out.jpg
+    // im.write执行完后会自动显示
+    cv::imwrite("out.jpg",small);
+
     return 0;
 }
