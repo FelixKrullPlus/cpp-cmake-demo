@@ -24,8 +24,9 @@ int main(int argc, char *argv[]) {
     cv::resize(img, small, cv::Size(320,240));
     printf("缩放后：宽 %d，高 %d\n", small.cols, small.rows);
 
+    // TODO 5：在 small 上框住猫的眼睛：中心 (150, 87)，宽 40，高 30，(BGR)绿色，线宽 2
+    cv::rectangle(small, cv::Rect(130, 72, 40, 30), cv::Scalar(0,255,0),2);
     // TODO 4：用 cv::imwrite 把 small 存成 out.jpg
-    // im.write执行完后会自动显示
     cv::imwrite("out.jpg",small);
 
     return 0;
